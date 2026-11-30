@@ -237,7 +237,7 @@ class Component extends DCLogic {
       })));
       return { colors, sizes, variants };
     };
-    const B = (id) => './assets/' + id + '.jpg';
+    const B = (id) => id.includes('.') ? './assets/' + id : './assets/' + id + '.jpg';
     const IMG = {
       'baseball-jersey': '60b5bd7810c706ec98bd67403247f20b', 'baseball-jersey-back': '548b7406306ff510c03c7aedfe59be6f',
       'hockey-jersey': '4dd8300d3303438c5b49e3529413557e', 'basketball-jersey': 'c6cf16d2a7d4707e2f7199e197635342',
@@ -260,7 +260,7 @@ class Component extends DCLogic {
       'poster-we-can': '9303d39a6b3d6b157f8fe2d274994a06', 'poster-future': 'ba66442c0f769a81176c8fe70e3985f9',
       'poster-wilder': '2658184fff5d2985f995396c8eca188b',
       'poster-gta-furry-ban': 'c8cac61bad01b770dbbb379ef73092a1',
-      'furry-pride-flag': 'd88573f7553692b7dafc7d969eaa46b7'
+      'furry-pride-flag': 'd88573f7553692b7dafc7d969eaa46b7.webp',
     };
     const ph = (key, pos) => ({ kind: 'photo', src: B(IMG[key]), pos: pos || '50% 50%', zoom: 1 });
     const APP = ['S', 'M', 'L', 'XL', '2XL', '3XL'];
