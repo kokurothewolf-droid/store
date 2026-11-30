@@ -81,7 +81,7 @@ class Component extends DCLogic {
 
   isDismissed() {
     if (this.state.dismissed !== null) return this.state.dismissed;
-    try { return sessionStorage.getItem('kokuro.furryPrompt.dismissed') === '1'; } catch (e) { return false; }
+    try { var d = sessionStorage.getItem('kokuro.furryPrompt.dismissed'); if (d === null && window.matchMedia && matchMedia('(max-width:520px)').matches) return true; /* phones start as the small paw tab */ return d === '1'; } catch (e) { return false; }
   }
 
   renderVals() {

@@ -39,6 +39,8 @@
   if (window.KokuroMotion) return;
 
   var doc = document;
+  // Phones: without this, iOS lays the page out at ~980px and shrinks it (desktop layout, tiny type).
+  try { if (!doc.querySelector('meta[name="viewport"]')) { var vm = doc.createElement('meta'); vm.name = 'viewport'; vm.content = 'width=device-width, initial-scale=1, viewport-fit=cover'; (doc.head || doc.documentElement).appendChild(vm); } } catch (e) {}
   var root = doc.documentElement;
   var self = doc.currentScript;
   // currentScript can be null when the host re-injects scripts, so fall back to finding our own tag.

@@ -129,7 +129,7 @@ body{margin:0}
 <section class="kck-sec" aria-labelledby="kck-h4">
 <h2 id="kck-h4" class="k-display">Order notes</h2>
 <p class="kck-sub">Optional. Anything we should know about your order.</p>
-<textarea class="k-field" aria-label="Order notes" style="min-height: 96px" onChange="{{ onNotes }}">{{ notes }}</textarea>
+<textarea class="k-field" aria-label="Order notes" style="min-height: 96px" value="{{ orderNotes }}" onChange="{{ onNotes }}"></textarea>
 </section>
 </div>
 
@@ -259,7 +259,7 @@ class Component extends DCLogic {
       isForm: inForm, isPaid: s.stage === 'paid', isUnsent: s.stage === 'unsent',
       customItems, hasCustom: t.customCount > 0, hasReady: t.readyCents > 0, customCount: t.customCount || 0,
       readyLabel: t.readyLabel || '$0.00', depositLabel: t.depositLabel || '$0.00', dueLabel: t.dueLabel || '$0.00', balanceLabel: t.balanceLabel || '$0.00',
-      name: s.name, email: s.email, phone: s.phone, addr1: s.addr1, addr2: s.addr2, city: s.city, region: s.region, zip: s.zip, country: s.country, notes: s.notes,
+      orderNotes: s.notes, name: s.name, email: s.email, phone: s.phone, addr1: s.addr1, addr2: s.addr2, city: s.city, region: s.region, zip: s.zip, country: s.country, notes: s.notes,
       onName: set('name'), onEmail: set('email'), onPhone: set('phone'), onAddr1: set('addr1'), onAddr2: set('addr2'), onCity: set('city'), onRegion: set('region'), onZip: set('zip'), onCountry: set('country'), onNotes: set('notes'),
       nameBad: bad('name'), emailBad: bad('email'), addr1Bad: bad('addr1'), cityBad: bad('city'), zipBad: bad('zip'), countryBad: bad('country'),
       nameErr: er.name || '', emailErr: er.email || '', addr1Err: er.addr1 || '', cityErr: er.city || '', zipErr: er.zip || '', countryErr: er.country || '',
