@@ -115,6 +115,29 @@ class Component extends DCLogic {
         setTimeout(() => { try { var el = document.getElementById('kc-about'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }, 50);
       }
     }).call(this);
+    // Handle browser back/forward with path-based URLs
+    window.addEventListener('popstate', (e) => {
+      const path = window.location.pathname;
+      const parts = path.split('/').filter(Boolean);
+      const first = parts[0];
+      const second = parts[1];
+      if (first === 'shop') {
+        this.setState({ view: 'shop', category: 'all', query: '', color: '', size: '', maxPrice: null, productId: null });
+        this.toTop();
+      } else if (first === 'custom') {
+        this.setState({ view: 'custom' });
+        this.toTop();
+      } else if (first === 'cart') {
+        this.setState({ view: 'cart' });
+        this.toTop();
+      } else if (first === 'products' && second) {
+        this.setState({ view: 'product', productId: second });
+        this.toTop();
+      } else if (first === 'about' || !first) {
+        this.setState({ view: 'home', productId: null });
+        this.toTop();
+      }
+    });
   }
 
   componentWillUnmount() {
@@ -489,9 +512,25 @@ class Component extends DCLogic {
     // moves are instant so the buying path is never delayed or blocked.
     const go = (patch, opts) => {
       const km = window.KokuroMotion;
-      const apply = () => { this.setState(patch); this.toTop(); };
+      const apply = () => {
+        this.setState(patch);
+        this.toTop();
+        // Update URL for internal navigation
+        const path = pathFor(patch);
+        if (path && window.location.pathname + window.location.search !== path) {
+          window.history.pushState({ path }, '', path);
+        }
+      };
       if (km && !(opts && opts.instant)) km.transition({ mode: 'page', swap: apply });
       else apply();
+    };
+    const pathFor = (p) => {
+      if (p.view === 'home' && !p.productId) return '/';
+      if (p.view === 'shop') return '/shop';
+      if (p.view === 'custom') return '/custom';
+      if (p.view === 'cart') return '/cart';
+      if (p.view === 'product' && p.productId) return '/products/' + p.productId;
+      return null;
     };
     const goHome = () => go({ view: 'home', productId: null });
     const goShop = (category) => () => go({ view: 'shop', category: category || 'all', query: '', color: '', size: '', maxPrice: null, productId: null });
