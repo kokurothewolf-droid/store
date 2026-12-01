@@ -59,6 +59,7 @@ body{margin:0}
 .kd-more-in{display:grid;grid-template-columns:minmax(200px,.5fr) minmax(0,3fr);gap:32px;align-items:center}
 .kd-more h2{margin:0;font-size:clamp(52px,5.4vw,84px);line-height:.88}
 .kd-rel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:20px}
+.kd-toast{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--k-ink);color:var(--k-surface-2);padding:14px 28px;border-radius:4px;font-size:13px;font-weight:700;z-index:9999;pointer-events:none}
 @media (max-width:1100px){
 .kd-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .kd-thumbs{grid-column:1 / -1;flex-direction:row;order:2;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
@@ -113,6 +114,7 @@ body{margin:0}
 <h1 class="k-display kd-h1"><span class="k-mask"><span style="display: block" data-k-reveal="line">{{ name }}</span></span></h1>
 <img class="kd-brush" data-k-reveal="draw" data-k-delay="0.25" src="./assets/760a93cf46e4ecfe7f61d92bbeaacaf2.svg" alt="">
 <p class="kd-price" data-k-reveal="rise" data-k-delay="0.15">{{ priceLabel }}</p>
+<button class="k-btn kd-share" data-k-reveal="rise" data-k-delay="0.3" onClick="{{ share }}" style="width: 100%; margin-top: 12px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/></polyline></svg><span>Share link</span></button>
 <p class="kd-blurb" data-k-reveal="rise" data-k-delay="0.2">{{ blurb }}</p>
 
 <div class="kd-opts" data-k-reveal="rise" data-k-delay="0.25">

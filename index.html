@@ -655,6 +655,23 @@ class Component extends DCLogic {
 
     // product page
     const cur = s.productId ? byId[s.productId] : null;
+    const share = () => {
+      const path = new URLSearchParams(window.location.search).get('__path') || window.location.pathname;
+      const url = window.location.origin + path;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(() => {
+          const toast = document.createElement('div');
+          toast.className = 'kd-toast';
+          toast.textContent = 'Link copied';
+          document.body.appendChild(toast);
+          setTimeout(() => toast.remove(), 2000);
+        }, () => {
+          prompt('Copy this link:', url);
+        });
+      } else {
+        prompt('Copy this link:', url);
+      }
+    };
     const pdp = cur ? Object.assign({
       id: cur.id, name: cur.name, categoryLabel: cur.categoryLabel, tag: cur.tag, blurb: cur.blurb, sku: cur.sku,
       sizeNoun: cur.sizeNoun, colors: cur.colors, sizes: cur.sizes, policies: cur.policies,
@@ -663,7 +680,8 @@ class Component extends DCLogic {
       details: cur.details || [],
       sizeChart: (cur.sizeChart || []).map((r) => ({ size: r[0], length: r[1], width: r[2] })),
       caption: cur.caption || '',
-      galleryByColor: cur.galleryByColor ? Object.keys(cur.galleryByColor).reduce((a, k) => { a[k] = cur.galleryByColor[k].map((g) => mediaVM(g)); return a; }, {}) : null
+      galleryByColor: cur.galleryByColor ? Object.keys(cur.galleryByColor).reduce((a, k) => { a[k] = cur.galleryByColor[k].map((g) => mediaVM(g)); return a; }, {}) : null,
+      share
     }) : null;
     const relatedFor = (p) => s.products.filter((x) => p && x.id !== p.id && x.category === p.category)
       .concat(s.products.filter((x) => p && x.id !== p.id && x.category !== p.category)).slice(0, 4).map(toCard);
