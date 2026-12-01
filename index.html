@@ -88,6 +88,33 @@ class Component extends DCLogic {
       enterFurry: () => this.enterFurry(),
       exitFurry: () => this.exitFurry()
     };
+    // Path-based routing: handle direct links like /products/baseball-jersey
+    // GitHub Pages serves 404.html for unknown paths, which redirects here with ?__path=...
+    (function() {
+      var m = window.location.search.match(/[?&]__path=([^&]+)/);
+      var target = m ? decodeURIComponent(m[1]) : window.location.pathname;
+      if (!target || target === '/' || target === '/index.html') return;
+      var parts = target.split('/').filter(Boolean);
+      var first = parts[0];
+      var second = parts[1];
+      if (first === 'shop') {
+        this.setState({ view: 'shop', category: 'all', query: '', color: '', size: '', maxPrice: null, productId: null });
+        this.toTop();
+      } else if (first === 'custom') {
+        this.setState({ view: 'custom' });
+        this.toTop();
+      } else if (first === 'cart') {
+        this.setState({ view: 'cart' });
+        this.toTop();
+      } else if (first === 'products' && second) {
+        this.setState({ view: 'product', productId: second });
+        this.toTop();
+      } else if (first === 'about') {
+        this.setState({ view: 'home', productId: null });
+        this.toTop();
+        setTimeout(() => { try { var el = document.getElementById('kc-about'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }, 50);
+      }
+    }).call(this);
   }
 
   componentWillUnmount() {
