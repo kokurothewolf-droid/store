@@ -9,8 +9,7 @@
 <body>
 <x-dc>
 <helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&family=Noto+Serif+JP:wght@900&display=swap" rel="stylesheet">
+
 <style>
 body{margin:0}
 .hp{--hh:70px;color:var(--k-ink);font-family:var(--k-font-body);background:var(--k-bg)}
@@ -192,9 +191,9 @@ body{margin:0}
 
 <sc-if value="{{ slip.has }}" hint-placeholder-val="{{ false }}">
 <div class="hp-slip" role="status" aria-live="polite">
-<button onClick="{{ toClose }}" aria-label="Commission slip, {{ slip.count }} pieces. Jump to the slip.">
+<button onClick="{{ toClose }}" aria-label="Commission, {{ slip.count }} pieces. Jump to the commission.">
 <b>{{ slip.count }}</b>
-<span>Commission slip<small>{{ slip.depositLabel }} deposit now</small></span>
+<span>Commission<small>{{ slip.depositLabel }} deposit now</small></span>
 </button>
 </div>
 </sc-if>
@@ -209,7 +208,7 @@ body{margin:0}
 <div class="hp-pl hp-pl--claw" style="--d: .7" aria-hidden="true"><img src="./assets/c683f776b1f40ef9917a32ae1dec467e.svg" alt=""></div>
 <div class="hp-pl hp-pl--near" style="--d: 1" aria-hidden="true"><i></i></div>
 <div class="hp-type" data-cue="0 9">
-<h1 id="hp-h1" class="k-display hp-h1"><span class="l">Wear your</span><span class="l"><span class="k-red">Wild</span> side.</span></h1>
+<h1 id="hp-h1" class="k-display hp-h1" style="font-size: clamp(48px, 8vw, 56px); font-weight: 700; line-height: 1.1;"><span class="l">Wear your</span><span class="l"><span class="k-red">Wild</span> side.</span></h1>
 <p class="hp-sub">Custom gear built around your fursona. Every piece is made to order.</p>
 <div class="hp-cta">
 <button class="k-btn" data-k-magnetic="0.18" onClick="{{ onCommission }}"><span>Start a commission <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></button>
@@ -330,7 +329,7 @@ body{margin:0}
 <p class="hp-close-sub">Tell us who you are and what you want to wear. We take it from there.</p>
 </div>
 <div class="hp-label-card">
-<h3>Commission slip</h3>
+<h3>Commission</h3>
 <sc-if value="{{ slip.has }}" hint-placeholder-val="{{ false }}">
 <ul class="hp-lines">
 <sc-for list="{{ slip.lines }}" as="l" hint-placeholder-count="2"><li><span>{{ l.name }}</span><span>{{ l.priceLabel }}</span></li></sc-for>

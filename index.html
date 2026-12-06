@@ -10,6 +10,7 @@
 <script src="./motion/kokuro-motion.js"></script>
 <script src="./motion/scroll-acts.js"></script>
 <script src="./motion/kokuro-fx.js"></script>
+  <link rel="preload" href="/fonts/montserrat-700.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
 <x-dc>
@@ -596,7 +597,7 @@ class Component extends DCLogic {
     const rail = RAIL.map((r) => byId[r[0]] ? r : null).filter(Boolean).map((r) => {
       const p = byId[r[0]]; const on = s.slip.indexOf(p.id) >= 0;
       const m = p.media;
-      return { id: p.id, name: p.name, priceLabel: toCard(p).priceLabel, fact: r[1], on, btn: on ? 'On your slip' : 'Add to slip',
+      return { id: p.id, name: p.name, priceLabel: toCard(p).priceLabel, fact: r[1], on, btn: on ? 'On your commission' : 'Add to commission',
         image: m.kind === 'photo' ? m.src : '', imagePos: m.pos || '50% 50%',
         open: () => openProduct(p.id), toggle: () => toggleSlip(p.id) };
     });

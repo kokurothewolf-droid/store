@@ -8,8 +8,7 @@
 <body>
 <x-dc>
 <helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
 body{margin:0}
 .kcc{position:relative;display:flex;flex-direction:column;height:100%;background:var(--k-surface);border:1px solid var(--k-line);color:var(--k-ink);font-family:var(--k-font-body);clip-path:polygon(0 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%);transition:border-color .25s,transform .25s}
@@ -63,7 +62,7 @@ body{margin:0}
 <sc-for list="{{ sizeLabels }}" as="s" hint-placeholder-count="5"><li>{{ s }}</li></sc-for>
 </ul>
 <div class="kcc-row">
-<button class="k-btn k-btn--sm" onClick="{{ act }}" aria-label="{{ cta }}: {{ name }}"><span>{{ cta }}</span></button>
+<button class="k-btn k-btn--sm" onClick="{{ act }}" aria-label="{{ cta }}: {{ name }}" style="border:1px solid #666666"><span>{{ cta }}</span></button>
 </div>
 </div>
 </article>

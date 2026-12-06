@@ -8,8 +8,7 @@
 <body>
 <x-dc>
 <helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
 body{margin:0}
 .kh{position:sticky;top:0;z-index:30;background:rgba(11,11,11,.96);border-bottom:1px solid var(--k-accent);font-family:var(--k-font-body);color:var(--k-ink)}
@@ -66,10 +65,11 @@ body{margin:0}
 </button>
 <div class="kh-menu {{ menuCls }}" id="kh-menu">
 <nav class="kh-nav" aria-label="Primary">
-<button class="kh-link" aria-current="{{ shopCur }}" onClick="{{ goShop }}"><span>{{ shopLabel }}</span></button>
-<button class="kh-link" aria-current="{{ customCur }}" onClick="{{ goCustom }}"><span>Custom Prints</span></button>
-<button class="kh-link" aria-current="{{ aboutCur }}" onClick="{{ goAbout }}"><span>About</span></button>
-</nav>
+<ul class="kh-nav-ul">
+<li><a class="kh-link" href="/shop" aria-current="{{ shopCur }}" onClick="{{ goShop }}"><span>{{ shopLabel }}</span></a></li>
+<li><a class="kh-link" href="/custom-prints" aria-current="{{ customCur }}" onClick="{{ goCustom }}"><span>Custom Prints</span></a></li>
+<li><a class="kh-link" href="/about" aria-current="{{ aboutCur }}" onClick="{{ goAbout }}"><span>About</span></a></li>
+</ul></nav>
 <div class="kh-search">
 <label class="k-sr" for="kh-q">Search products</label>
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
@@ -96,7 +96,7 @@ class Component extends DCLogic {
     const p = this.props;
     const active = p.active || 'shop';
     const noop = () => {};
-    const go = (fn) => () => { this.setState({ menuOpen: false }); (fn || noop)(); };
+    const go = (fn) => (e) => { if (e) e.preventDefault(); this.setState({ menuOpen: false }); (fn || noop)(); };
     const cur = (k) => (active === k ? 'page' : undefined);
     const n = p.cartCount === undefined ? 0 : p.cartCount;
     return {

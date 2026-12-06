@@ -8,8 +8,7 @@
 <body>
 <x-dc>
 <helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&family=Noto+Serif+JP:wght@900&display=swap" rel="stylesheet">
+
 <style>
 body{margin:0}
 .cp{color:var(--k-ink);font-family:var(--k-font-body)}
@@ -115,7 +114,7 @@ body{margin:0}
 </div>
 </section>
 <section id="cp-form" class="k-anchor" data-k-reveal="rise" aria-label="Inquiry form">
-<sc-if value="{{ slip.has }}" hint-placeholder-val="{{ false }}"><div class="cp-slip"><h3>Your commission slip</h3><ul><sc-for list="{{ slip.lines }}" as="l" hint-placeholder-count="2"><li><span>{{ l.name }}</span><span>{{ l.priceLabel }}</span></li></sc-for></ul><p>Design deposit due: {{ slip.depositLabel }} ($25 per piece, non-refundable)</p></div></sc-if>
+<sc-if value="{{ slip.has }}" hint-placeholder-val="{{ false }}"><div class="cp-slip"><h3>Your commission</h3><ul><sc-for list="{{ slip.lines }}" as="l" hint-placeholder-count="2"><li><span>{{ l.name }}</span><span>{{ l.priceLabel }}</span></li></sc-for></ul><p>Design deposit due: {{ slip.depositLabel }} ($25 per piece, non-refundable)</p></div></sc-if>
 <dc-import name="InquiryForm" slip-text="{{ slipText }}" product-types="{{ productTypes }}" on-submit="{{ onInquiry }}" hint-size="100%,900px"></dc-import>
 </section>
 </div>
